@@ -1,51 +1,92 @@
-# 🎲 Multilingual Housie (Tambola) Number Caller
+# 🎲 Housie Game with Backend Routes
 
-A lightweight, interactive, browser-based Housie (Tambola) number caller with **Text-to-Speech (TTS)** support. Users can call numbers randomly or manually and hear them announced in **English**, **Hindi**, or **Marathi**.
+एक interactive Housie (Tambola) game जिसमें backend routes हैं और आप next number set कर सकते हैं।
 
-## 🌟 Features
+## 🚀 Features
 
-- ✅ Random or manual number calling
-- 🗣️ Voice announcements using Web Speech API
-- 🌐 Language support: English, Hindi, Marathi
-- 🔢 Displays called numbers in a grid layout
-- 🧹 Reset/clear all functionality
-- 💡 Fully responsive and easy to use in parties, family events, or virtual games
+- **Interactive Game Board**: 1-90 तक के numbers के साथ
+- **Set Next Number**: आप जो number डालेंगे वही next call होगा
+- **Auto Call**: Automatic number calling
+- **Voice Support**: Text-to-Speech के साथ
+- **Dark Mode**: Theme toggle
+- **Responsive Design**: Mobile और desktop दोनों के लिए
+- **Backend API**: Express server के साथ
 
-## 🚀 How to Use
-1. Clone or download the repository
-2. Open `index.html` in any modern browser (Chrome recommended)
-3. Choose a language from the dropdown
-4. Click or double-click a number to call it with voice
-5. Use the "Reset" button to clear the board
+## 🛠️ Installation
 
-## 🔧 Tech Stack
+1. **Dependencies install करें:**
+   ```bash
+   npm install
+   ```
 
-- HTML5
-- CSS3
-- JavaScript (vanilla)
-- Web Speech API (TTS)
+2. **Server start करें:**
+   ```bash
+   npm start
+   ```
 
-## 🌍 Language Options
+3. **Browser में खोलें:**
+   ```
+   http://localhost:3000
+   ```
 
-| Code | Language |
-|------|----------|
-| en   | English  |
+## 🎯 How to Use
 
-## 🗣️ Voice Examples
+### Set Next Number
+1. "Set Next Number" section में जाएं
+2. Input field में 1-90 के बीच कोई number डालें
+3. "Set Next" button click करें
+4. अब जब आप "Call Number" करेंगे तो वही number call होगा
 
-- English: “Number twenty-five”
+### Clear Next Number
+- "Clear" button click करके next number को clear कर सकते हैं
 
-## 💡 Future Improvements
+### Game Controls
+- **Call Number**: Next number call करने के लिए
+- **Start Auto Call**: Automatic calling start करने के लिए
+- **Stop Auto Call**: Automatic calling stop करने के लिए
+- **Reset**: Game reset करने के लिए
 
-- Add more Indian languages (Hindi, Marathi, Gujarati, Tamil, etc.)
-- Add background music / Housie themes
-- Add option to auto-call numbers at intervals
-- Deploy as a mobile-friendly web app
+## 🔧 API Routes
 
-## 📄 License
+- `GET /` - Main game page
+- `GET /api/game/status` - Current game status
+- `POST /api/game/set-next` - Set next number to be called
+- `POST /api/game/call` - Call next number
+- `POST /api/game/reset` - Reset game
+- `GET /api/game/history` - Game history
 
-MIT License
+## 🎨 UI Features
 
----
+- **Modern Design**: Beautiful और responsive UI
+- **Dark Mode**: Theme toggle button
+- **Mobile Friendly**: सभी screen sizes के लिए optimized
+- **Visual Feedback**: Called numbers को highlight करता है
+- **History Display**: Called numbers की history दिखाता है
 
-Made with ❤️ by Aniket Gupta
+## 🎵 Voice Features
+
+- **Text-to-Speech**: Called numbers को voice में announce करता है
+- **Voice Cheat**: Long press करके voice से number set कर सकते हैं
+
+## 🔒 Cheat Features
+
+- **Manual Input**: Ctrl+Shift+C से cheat input show करें
+- **Double Click**: Board पर double click करके number queue करें
+- **Voice Input**: Voice recognition के साथ
+
+## 📱 Responsive Design
+
+- **Desktop**: Full layout with side-by-side sections
+- **Tablet**: Optimized for medium screens
+- **Mobile**: Stacked layout for small screens
+
+## 🚨 Troubleshooting
+
+अगर server start नहीं हो रहा है:
+1. Port 3000 available है या नहीं check करें
+2. Node.js installed है या नहीं check करें
+3. Dependencies properly installed हैं या नहीं check करें
+
+## 🎉 Enjoy Playing!
+
+अब आप अपने Housie Game में next number set कर सकते हैं और enjoy कर सकते हैं!

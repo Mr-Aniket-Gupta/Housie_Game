@@ -1,0 +1,26 @@
+{
+  "name": "housie_game",
+  "version": "1.0.0",
+  "description": "A lightweight, interactive, browser-based Housie (Tambola) number caller with **Text-to-Speech (TTS)** support. Users can call numbers randomly or manually and hear them announced in **English**, **Hindi**, or **Marathi**.",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aniket-gupta-2005-12-31/Housie_Game.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/aniket-gupta-2005-12-31/Housie_Game/issues"
+  },
+  "homepage": "https://github.com/aniket-gupta-2005-12-31/Housie_Game#readme",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
+}

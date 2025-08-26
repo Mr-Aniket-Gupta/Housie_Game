@@ -475,10 +475,13 @@
                     onkeydown="if(event.key==='Enter') cheatCall()" />
             </div>
 
+
+
             <!-- Theme -->
             <div class="theme">
                 <button onclick="toggleDarkMode()">🌓 Toggle Theme</button>
                 <button id="voiceCheatBtn" onclick="toggleCheatInput()">🎤 Voice Cheat</button>
+                <!-- <button onclick="window.location.href='/set-number'" style="background: linear-gradient(145deg, #27ae60, #2ecc71);">🎯 Set Next Number</button> -->
             </div>
         </div>
     </div>
@@ -492,6 +495,7 @@
         const callHistoryElem = document.getElementById("callHistory");
         const voiceCheatBtn = document.getElementById("voiceCheatBtn");
         const remainingCountElem = document.getElementById("remainingCount");
+
 
         let calledNumbers = [];
         let cheatQueue = [];
@@ -531,9 +535,43 @@
             }
         }
 
-        function callNumber() {
+        async function callNumber() {
             if (calledNumbers.length >= 90) return alert("All numbers have been called!");
 
+            // Try to get number from backend first
+            try {
+                const response = await fetch('/api/game/call', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    const num = data.calledNumber;
+                    
+                    // Update UI
+                    const currentTile = document.getElementById(`num-${num}`);
+                    currentTile.classList.add("called");
+                    currentTile.classList.remove("cheat-marked");
+
+                    calledNumbers = data.calledNumbers;
+                    
+                    const prevNum = calledNumbers[calledNumbers.length - 2] || "None";
+                    prevNumberElem.textContent = prevNum;
+                    currentNumberElem.textContent = num;
+                    callHistoryElem.textContent = calledNumbers.join(", ");
+                    remainingCountElem.textContent = data.remainingCount;
+
+                    speakNumber(num);
+                    return;
+                }
+            } catch (error) {
+                console.log('Backend not available, using local function');
+            }
+
+            // Fallback to local function
             let num;
 
             if (cheatQueue.length > 0) {
@@ -583,7 +621,24 @@
             autoCallInterval = null;
         }
 
-        function resetGame() {
+        async function resetGame() {
+            // Try backend reset first
+            try {
+                const response = await fetch('/api/game/reset', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    console.log('Game reset via backend');
+                }
+            } catch (error) {
+                console.log('Backend not available, using local reset');
+            }
+
+            // Local reset
             stopAutoCall();
             calledNumbers = [];
             cheatQueue = [];
@@ -610,6 +665,8 @@
             msg.rate = 0.9;
             window.speechSynthesis.speak(msg);
         }
+
+
 
         // Show cheat input on Ctrl+Shift+C
         document.addEventListener("keydown", e => {
