@@ -21,6 +21,6 @@
   "homepage": "https://github.com/aniket-gupta-2005-12-31/Housie_Game#readme",
   "dependencies": {
     "cors": "^2.8.5",
-    "express": "^5.1.0"
+    "express": "^5.2.0"
   }
 }
